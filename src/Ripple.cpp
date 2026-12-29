@@ -1,5 +1,6 @@
 // Ripple.cpp: the Rack module. Drives the clock (core/Rhythm.h Clock), PLAY and RESET, and fires pulses. Every rhythm
 // decision (which generators hit, R and R', ACCENT, the wave crossings) comes from core/Rhythm.h.
+// Panel names: R is MAIN, R' is ANSWER, ACCENT is ONE, PERIOD is EVERY.
 // Author: Ari Klopfer / A_Development · MIT
 #include "plugin.hpp"
 #include "layout.hpp"
@@ -42,9 +43,9 @@ struct Ripple : Module
         static const char* const names[4] = { "A", "B", "C", "D" };
         for (int i = 0; i < 4; ++i)
         {
-            configParam (PERIOD_PARAM + i, 1.f, 16.f, (float) (i + 2), std::string (names[i]) + " period", " sixteenths")->snapEnabled = true;
+            configParam (PERIOD_PARAM + i, 1.f, 16.f, (float) (i + 2), std::string (names[i]) + ": hit every", " sixteenths")->snapEnabled = true;
             configSwitch (ON_PARAM + i, 0.f, 1.f, i < 2 ? 1.f : 0.f, std::string (names[i]) + " on", { "Off", "On" });
-            configInput (PERIOD_INPUT + i, std::string (names[i]) + " period CV (1 V per sixteenth)");
+            configInput (PERIOD_INPUT + i, std::string (names[i]) + ": every CV (1 V per sixteenth)");
             configOutput (GEN_OUTPUT + i, std::string (names[i]) + " trigger");
         }
         configInput (TEMPO_INPUT, "Tempo CV (+1 V doubles)");
@@ -52,9 +53,9 @@ struct Ripple : Module
         configInput (RESET_INPUT, "Reset trigger");
         configInput (EXT_INPUT, "External clock");
         configOutput (CLOCK_OUTPUT, "Clock");
-        configOutput (R_OUTPUT, "R");
-        configOutput (RP_OUTPUT, "R' (complement of R)");
-        configOutput (ACCENT_OUTPUT, "Accent (once per cycle)");
+        configOutput (R_OUTPUT, "Main rhythm");
+        configOutput (RP_OUTPUT, "Answer (fills the gaps in Main)");
+        configOutput (ACCENT_OUTPUT, "One (start of each cycle)");
         configParam (ATTACK_PARAM, 0.f, 1.f, env::knobOf (0.005f, 5.f), "Attack", " s", 5000.f, 0.001f);
         configParam (DECAY_PARAM, 0.f, 1.f, env::knobOf (0.2f, 5.f), "Decay", " s", 5000.f, 0.001f);
         configParam (SUSTAIN_PARAM, 0.f, 1.f, 0.7f, "Sustain", "%", 0.f, 100.f);
@@ -260,7 +261,7 @@ struct RippleWidget : ModuleWidget
         menu->addChild (new MenuSeparator);
         menu->addChild (createBoolPtrMenuItem ("EXT clock: 1 pulse per beat (off: per 16th)", "", &m->extPerBeat));
         menu->addChild (createBoolPtrMenuItem ("CLOCK out on beats (off: every 16th)", "", &m->clockBeats));
-        menu->addChild (createIndexSubmenuItem ("ENV fires on", { "R", "R'", "ACCENT", "A", "B", "C", "D" },
+        menu->addChild (createIndexSubmenuItem ("ENV fires on", { "MAIN", "ANSWER", "ONE", "A", "B", "C", "D" },
             [=] () { return (size_t) m->envSource; }, [=] (size_t i) { m->envSource = (int) i; }));
     }
 };

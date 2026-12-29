@@ -9,14 +9,16 @@ Each of the five columns is one stereo track.
 
 | Control | What it does |
 |---|---|
-| **REC/PLAY** pad | Empty: record. Recording: close the loop and play. Playing: overdub (layer on top). Overdubbing: back to play. Stopped: play from the top. |
+| **TAP** pad (the face) | Empty: record. Recording: close the loop and play. Playing: overdub (layer on top). Overdubbing: back to play. Stopped: play from the top. |
 | **STOP** pad | Stop the track (the audio stays). Hold for 2 seconds to clear it. |
 | **UNDO** | Undo the last overdub pass. Press again to redo it. Lit magenta: undo ready. Lit lime: redo ready. |
 | **REV** | Play the track backwards. |
-| **1SHOT** | Play once from the top, then stop. REC/PLAY restarts it, even while it plays (on the next downbeat when synced). |
+| **1SHOT** | Play once from the top, then stop. TAP restarts it, even while it plays (on the next downbeat when synced). |
 | **LEVEL** | Track volume, up to +6 dB. |
 | **IN** | The track's own input (poly: channel 1 left, 2 right; mono feeds both). Overrides the main IN L/R for this track. |
 | **OUT** | The track on its own, after LEVEL (poly: channel 1 left, 2 right). |
+
+The face on each pad moves its mouth to that track's sound, after LEVEL.
 
 Pad ring: blinking magenta = armed (waiting for the downbeat), magenta = recording, pulsing magenta = overdubbing,
 lime = playing, dim lime = stopped with audio.
@@ -41,7 +43,7 @@ Loops are not time-stretched: change the clock tempo after recording and the loo
 | IN L / IN R | Main input, recorded by any track without its own IN. R follows L when only L is patched. |
 | OUT L / OUT R | Mix of all tracks. |
 | CLOCK, RESET | See Sync. |
-| REC, STOP, CLEAR | Poly triggers: channel n presses track n's REC/PLAY, STOP, or clears it. A mono cable reaches track 1 only. |
+| TAP, STOP, CLEAR | Poly triggers: channel n presses track n's TAP, STOP, or clears it. A mono cable reaches track 1 only. |
 | LEVEL | Poly CV: channel n scales track n, 10 V = full level. A mono cable reaches track 1 only. |
 
 ## Right-click menu

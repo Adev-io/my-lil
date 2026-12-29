@@ -1,4 +1,4 @@
-// Widgets.hpp: the piano roll, page tabs, velocity lane and 4x4 pad grid. Drawn with NanoVG, edit the module's data directly.
+// Widgets.hpp: the piano roll, page tabs, velocity lane and pad grid. Drawn with NanoVG, edit the module's data directly.
 // Author: Ari Klopfer / A_Development · MIT
 #pragma once
 #include "Drums.hpp"
@@ -178,14 +178,14 @@ struct VelLane : DragWidget
     }
 };
 
-// 4x4 pads, pad 1 bottom-left. A click selects the pad and plays it. The caption names the selected pad.
+// Two rows of eight pads, pad 1 top-left, in the order of the pad outs below them. A click selects the pad and plays it. The caption names the selected pad.
 struct PadGrid : OpaqueWidget
 {
     Drums* m = nullptr;
     static constexpr float GAP = 1.5f, CAP = 4.f;   // mm
-    float pw() const { return (box.size.x - 3 * mm2px (GAP)) / 4; }
-    float ph() const { return (box.size.y - mm2px (CAP) - 3 * mm2px (GAP)) / 4; }
-    Vec origin (int p) const { return Vec ((p % 4) * (pw() + mm2px (GAP)), (3 - p / 4) * (ph() + mm2px (GAP))); }
+    float pw() const { return (box.size.x - 7 * mm2px (GAP)) / 8; }
+    float ph() const { return (box.size.y - mm2px (CAP) - mm2px (GAP)) / 2; }
+    Vec origin (int p) const { return Vec ((p % 8) * (pw() + mm2px (GAP)), (p / 8) * (ph() + mm2px (GAP))); }
 
     void onButton (const ButtonEvent& e) override
     {

@@ -1,5 +1,6 @@
 // Looper.cpp: the Rack module. Five tracks (core/Track.h) synced by core/Sync.h, audio in core/BlockPool.h blocks that a
 // worker thread keeps topped up. Loops are saved as WAVs in the patch storage folder (core/Wav.h).
+// Panel names: REC (pad and jack) is TAP.
 // Author: Ari Klopfer / A_Development · MIT
 #include "plugin.hpp"
 #include "layout.hpp"
@@ -29,6 +30,7 @@ struct Looper : Module
     loop::Sync sync;
     loop::Track tracks[N];
     FaceTap face;   // the mascot's mouth: the main out
+    FaceTap trackFace[N];   // each TAP pad's mouth: its track after LEVEL
     unsigned savedVersion[N] = {};
 
     // context menu (UI thread writes, process reads)
@@ -59,7 +61,7 @@ struct Looper : Module
         for (int i = 0; i < N; ++i)
         {
             const std::string t = "Track " + std::to_string (i + 1);
-            configButton (REC_PARAM + i, t + " record / play / overdub");
+            configButton (REC_PARAM + i, t + " tap: record / play / overdub");
             configButton (STOP_PARAM + i, t + " stop (hold 2 s: clear)");
             configButton (UNDO_PARAM + i, t + " undo / redo the last overdub");
             configSwitch (REV_PARAM + i, 0.f, 1.f, 0.f, t + " reverse", { "Off", "On" });
@@ -73,7 +75,7 @@ struct Looper : Module
         configInput (IN_R_INPUT, "Right (normalled to left)");
         configInput (CLOCK_INPUT, "Clock (record and play snap to its bars)");
         configInput (RESET_INPUT, "Reset to the downbeat");
-        configInput (REC_INPUT, "Record / play triggers (poly: channel n = track n)");
+        configInput (REC_INPUT, "Tap triggers (poly: channel n = track n)");
         configInput (STOP_INPUT, "Stop triggers (poly: channel n = track n)");
         configInput (CLEAR_INPUT, "Clear triggers (poly: channel n = track n)");
         configInput (LEVEL_INPUT, "Level CV (poly: channel n = track n, 10 V = x1)");
@@ -168,6 +170,7 @@ struct Looper : Module
             out.setChannels (2);
             out.setVoltage (l, 0);
             out.setVoltage (r, 1);
+            trackFace[i].push (clamp ((l + r) / 10.f, -1.f, 1.f), args.sampleRate);
             sumL += l;
             sumR += r;
         }
@@ -382,6 +385,11 @@ struct LooperWidget : ModuleWidget
         for (int i = 0; i < Looper::N; ++i)
         {
             pad (createParamCentered<Pad> (at (recs[i]), module, Looper::REC_PARAM + i), Looper::PAD_LIGHT + 2 * i);
+            const Vec faceR = mm2px (Vec (L::TRACK_FACE_R, L::TRACK_FACE_R));
+            TalkingFace* f = createWidget<TalkingFace> (at (recs[i]).minus (faceR));   // clicks pass through to the pad
+            f->box.size = faceR.mult (2);
+            if (module) f->tap = &module->trackFace[i];
+            addChild (f);
             addParam (createParamCentered<PadLow> (at (stops[i]), module, Looper::STOP_PARAM + i));
             addParam (createLightParamCentered<VCVLightButton<MediumSimpleLight<LimeMagentaLight>>> (at (undos[i]), module, Looper::UNDO_PARAM + i, Looper::UNDO_LIGHT + 2 * i));
             addParam (createLightParamCentered<VCVLightLatch<MediumSimpleLight<LimeLight>>> (at (revs[i]), module, Looper::REV_PARAM + i, Looper::REV_LIGHT + i));

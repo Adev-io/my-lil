@@ -6,7 +6,7 @@ By A_Development.
 
 ## Pads and the starter kit
 
-Sixteen pads in a 4x4 grid, pad 1 bottom-left. Pads 1-8 load a small starter kit that is synthesised for this plugin
+Sixteen pads in two rows of eight, pad 1 top-left, each above its own output jack. Pads 1-8 load a small starter kit that is synthesised for this plugin
 (no sampled material): kick, snare, closed hat, open hat, clap, rim, tom, crash. Pads 9-16 start empty.
 Load your own with right-click, *Load WAV into the selected pad...* (16/24-bit PCM or 32-bit float WAV, mono or stereo).
 
@@ -24,7 +24,7 @@ Load your own with right-click, *Load WAV into the selected pad...* (16/24-bit P
 
 ## Pad editor
 
-The knobs on the right follow the selected pad: VOL, PAN, PITCH (+-12 semitones), ATK, DEC, SUS, REL (ADSR),
+The knobs under the pads follow the selected pad: VOL, PAN, PITCH (+-12 semitones), ATK, DEC, SUS, REL (ADSR),
 LP and HP filters, compressor (THRESH, RATIO, C ATK, C REL, MAKEUP) and CHOKE.
 
 - GATE button: with it on, the pad is released after one step; with it off, the sample plays to its end.

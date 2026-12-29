@@ -14,7 +14,6 @@ extern Model* modelDuck;
 extern Model* modelAcidBass;
 extern Model* modelAcidVoice;
 extern Model* modelLooper;
-extern Model* modelMelodyMonster;
 extern Model* modelDrums;
 extern Model* modelVjLink;
 extern Model* modelSynthscope;

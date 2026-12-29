@@ -135,7 +135,7 @@ def panel():
         '<rect x="%g" y="%g" width="%g" height="%g" rx="1.5" fill="%s" stroke="%s" stroke-width="0.4"/>' % (sx, sy, sw, sh, GLASS, INK2),
         '<rect x="2.5" y="93.5" width="%g" height="32" rx="2" fill="%s"/>' % (W - 5, INK2),
     ]
-    out.append(text('SEQUENCER OUT', CX[6] - PAD_R, JACK_Y - PAD_R - 1.6, 2.0, DIM, 'start'))
+    out.append(text('SEQUENCER OUT', CX[6] - PAD_R - 2.5, JACK_Y + 0.7, 2.0, DIM, 'end'))
     for _, kind, x, y, label in LAYOUT:
         if kind in RING_COLOR:
             out.append('<circle cx="%g" cy="%g" r="%g" fill="none" stroke="%s" stroke-width="0.5"/>' % (x, y, RING_R, RING_COLOR[kind]))
@@ -143,7 +143,7 @@ def panel():
             out.append('<circle cx="%g" cy="%g" r="%g" fill="%s" stroke="%s" stroke-width="0.5"/>' % (x, y, PAD_R, INK, LIME))
         colour, stroke = (LIME, 0.2) if kind == 'out' else (WHITE, 0.15)
         out.append(text(label, x, label_base(kind, y), LABEL_SIZE[kind], colour, stroke=stroke))
-    out.append(text('A_DEVELOPMENT', W - 6, 127.2, 2.2, DIM, 'end'))
+    out.append(text('A_DEVELOPMENT', W / 2, 127.2, 2.2, DIM))
     out.append('</svg>')
     return '\n'.join(out) + '\n'
 

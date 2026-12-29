@@ -1,4 +1,5 @@
 // Arpeggio.cpp: the Rack module. Reads knobs and jacks, normals B to A, and hands every musical decision to core/.
+// Panel names: TYPE is SCALE, RAND is DICE, AXIS is SHIFT, INT is HARMONY.
 // The scale lives in the 12 key latches (so the patch saves it and Undo covers clicks); TYPE loads a preset into them.
 // Author: Ari Klopfer / A_Development · MIT
 #include "plugin.hpp"
@@ -41,22 +42,22 @@ struct Arpeggio : Module
         for (int i = 0; i < 12; ++i) configSwitch (KEY_PARAM + i, 0.f, 1.f, 0.f, std::string (keyNames[i]) + " in scale", { "Off", "On" });
         std::vector<std::string> names;
         for (int i = 0; i < scale::numPresets; ++i) names.push_back (scale::presetName (i));
-        configSwitch (TYPE_PARAM, 0.f, scale::numPresets - 1, 0.f, "Scale type (loads a preset into the keys)", names);
+        configSwitch (TYPE_PARAM, 0.f, scale::numPresets - 1, 0.f, "Scale (loads a preset into the keys)", names);
         getParamQuantity (TYPE_PARAM)->randomizeEnabled = false;   // Randomize rolls the keys; TYPE stays put
-        configButton (RAND_PARAM, "Random scale");
+        configButton (RAND_PARAM, "Dice: roll a random scale");
         configSwitch (MODE_PARAM, 0.f, 1.f, 0.f, "Mode", { "Quantizer", "Arpeggiator" });
         configButton (DIR_PARAM, "Arp direction: up, down, up-down, random");
         configParam (OCT_PARAM, 1.f, 4.f, 1.f, "Arp octaves")->snapEnabled = true;
-        configParam (AXIS_PARAM, -12.f, 12.f, 0.f, "Axis: transpose both outputs", " semitones")->snapEnabled = true;
-        configParam (INT_PARAM, -12.f, 12.f, 0.f, "Interval: B above or below A", " scale degrees")->snapEnabled = true;
+        configParam (AXIS_PARAM, -12.f, 12.f, 0.f, "Shift: transpose both outputs", " semitones")->snapEnabled = true;
+        configParam (INT_PARAM, -12.f, 12.f, 0.f, "Harmony: B above or below A", " scale degrees")->snapEnabled = true;
         configParam (GATE_PARAM, 0.05f, 0.95f, 0.5f, "Gate length (TRIG outs as gates)", "%", 0.f, 100.f);
         getParamQuantity (GATE_PARAM)->randomizeEnabled = false;   // live set: a random 5 % gate surprises
         configSwitch (ROLLN_PARAM, 2.f, 4.f, 2.f, "Roll: notes per step while ROLL is held", { "2", "3", "4" });
         configButton (ROLLBTN_PARAM, "Roll (hold)");
-        configInput (TYPE_INPUT, "Scale type CV (1 V per preset, added to the knob)");
-        configInput (RAND_INPUT, "Random scale trigger");
-        configInput (AXIS_INPUT, "Axis CV (1 V/oct, in semitone steps)");
-        configInput (INT_INPUT, "Interval CV (1/12 V per scale degree)");
+        configInput (TYPE_INPUT, "Scale CV (1 V per preset, added to the knob)");
+        configInput (RAND_INPUT, "Dice trigger (random scale)");
+        configInput (AXIS_INPUT, "Shift CV (1 V/oct, in semitone steps)");
+        configInput (INT_INPUT, "Harmony CV (1/12 V per scale degree)");
         configInput (RESET_INPUT, "Arp reset");
         configInput (A_CV_INPUT, "A CV (1 V/oct)");
         configInput (A_TRIG_INPUT, "A trigger");
@@ -259,7 +260,7 @@ struct ArpeggioWidget : ModuleWidget
         menu->addChild (new MenuSeparator);
         menu->addChild (createBoolPtrMenuItem ("Triggers pass through (quantizer mode)", "", &m->passThrough));
         menu->addChild (createBoolPtrMenuItem ("TRIG outs send gates (GATE sets the length)", "", &m->gateOuts));
-        menu->addChild (createBoolMenuItem ("Lock scale (keys, TYPE and RANDOM)", "",
+        menu->addChild (createBoolMenuItem ("Lock scale (keys, SCALE and DICE)", "",
             [=]() { return m->keyLock.on; },
             [=] (bool on) { if (on) m->keyLock.engage (m->readKeys()); else m->keyLock.release(); }));
     }

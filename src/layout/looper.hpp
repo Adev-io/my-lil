@@ -54,6 +54,7 @@ constexpr float IN_R_INPUT[2] = {124.50f, 101.00f};
 constexpr float OUT_L_OUTPUT[2] = {113.50f, 115.30f};
 constexpr float OUT_R_OUTPUT[2] = {124.50f, 115.30f};
 constexpr float FACE[3] = {117.62f, 4.30f, 3.096f};   // mascot centre x, y, radius (TalkingFace)
+constexpr float TRACK_FACE_R = 5.40f;   // the talking face on each TAP pad
 constexpr float PAD_RING = 1.00f;   // ring light margin around a pad
 }
 }

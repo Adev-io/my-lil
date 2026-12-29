@@ -10,10 +10,10 @@ A dual quantizer / arpeggiator. Sections A and B share one scale.
 
 Arpeggio is 16 HP since 2.3.0 (was 12): in an old patch, a module right next to it may now overlap it.
 
-**Scale.** The 12 keys toggle notes in or out of the scale. TYPE loads a preset into the keys (major, natural minor,
-harmonic minor, dorian, phrygian, lydian, mixolydian, major pentatonic, minor pentatonic, chromatic); TYPE CV adds
-1 V per preset. Your key edits stay until TYPE moves to another preset. RAND (button or trigger) rolls a random scale
-that always keeps C. With every key off, CV is not quantized (TRIG still samples it, AXIS still shifts it).
+**Scale.** The 12 keys toggle notes in or out of the scale. SCALE loads a preset into the keys (major, natural minor,
+harmonic minor, dorian, phrygian, lydian, mixolydian, major pentatonic, minor pentatonic, chromatic); SCALE CV adds
+1 V per preset. Your key edits stay until SCALE moves to another preset. DICE (button or trigger) rolls a random scale
+that always keeps C. With every key off, CV is not quantized (TRIG still samples it, SHIFT still shifts it).
 
 **Modes.** MODE switches both sections between quantizer (lime) and arpeggiator (magenta).
 - Quantizer: with TRIG unpatched, CV is quantized continuously and TRIG out fires on each new note. With TRIG patched,
@@ -23,8 +23,8 @@ that always keeps C. With every key off, CV is not quantized (TRIG still samples
   TRIG out passes each trigger. DIR cycles up, down, up-down, random (random never repeats a note twice in a row).
   RESET (shared by A and B) makes the next trigger play the pattern's first note (the top note when DIR is down).
 
-**Pitch.** INTERVAL moves B by -12..+12 *scale degrees*, so B harmonizes in key (CV: 1/12 V per degree).
-AXIS transposes both outputs by -12..+12 semitones (CV: 1 V/oct) (knob + CV, -12..+12 total). Outputs clamp to +-10 V.
+**Pitch.** HARMONY moves B by -12..+12 *scale degrees*, so B harmonizes in key (CV: 1/12 V per degree).
+SHIFT transposes both outputs by -12..+12 semitones (CV: 1 V/oct) (knob + CV, -12..+12 total). Outputs clamp to +-10 V.
 
 **Gates.** Context menu "TRIG outs send gates (GATE sets the length)": TRIG out goes high on each trigger for GATE of
 the time since the last one (10 ms for the first, 1 ms..2 s), for voices that hold a note on a gate. Off by default.
@@ -36,36 +36,35 @@ the time since the last one (10 ms for the first, 1 ms..2 s), for voices that ho
   not rolled (no step length known yet). In quantizer mode, turn on "Triggers pass through": otherwise TRIG out fires
   only on note changes, and ROLL splits the time between note changes instead of the clock step.
 
-**Lock.** Context menu "Lock scale (keys, TYPE and RANDOM)" pins the 12 keys as they are. While locked, key clicks bounce
-back, TYPE and RANDOM (knob, button and CV) do nothing, and Randomize and Initialize leave the scale alone. The lock
+**Lock.** Context menu "Lock scale (keys, SCALE and DICE)" pins the 12 keys as they are. While locked, key clicks bounce
+back, SCALE and DICE (knob, button and CV) do nothing, and Randomize and Initialize leave the scale alone. The lock
 survives Initialize and saves with the patch. Off by default.
 
-**B follows A.** Unpatched B CV and B TRIG read A's, so with nothing in B you get A plus INTERVAL.
+**B follows A.** Unpatched B CV and B TRIG read A's, so with nothing in B you get A plus HARMONY.
 
-**Lights.** Dim keys are in the scale; lime is A's note, blue is B's (both colors when they share a key), shown before AXIS. The DIR lights show U, D, UD or RND.
+**Lights.** Dim keys are in the scale; lime is A's note, blue is B's (both colors when they share a key), shown before SHIFT. The DIR lights show U, D, UD or RND.
 
 ## My lil Ripple
 
-Polyrhythm trigger generator. Four generators tick on a 16th-note grid, each every PERIOD sixteenths, and mix into two
-complementary rhythms, R and R'.
+Polyrhythm trigger generator. Four generators tick on a 16th-note grid, each every 1 to 16 sixteenths (its EVERY knob), and mix into two
+complementary rhythms, MAIN and ANSWER.
 
 - **TEMPO** 30-300 BPM; the CV input is exponential (+1 V doubles). Patch **EXT** to clock it from outside: one pulse
   per 16th, or per beat (context menu).
 - **PLAY** and **RESET** buttons, each with a trigger input. RESET returns to the downbeat, where every generator lines up.
   On EXT, RESET waits for the next pulse. Loading a preset also returns to the downbeat.
-- **A-D**: PERIOD knob (1-16 sixteenths; CV adds 1 per volt), ON button, and a trigger output that fires every PERIOD
-  ticks.
+- **A-D**: EVERY knob (1-16 sixteenths; CV adds 1 per volt), ON button, and its own trigger output.
 - **MODE** (lime = GRID, magenta = WAVE) and **DENSITY** (1-4):
-  - GRID: R fires on ticks where at least DENSITY generators hit; R' fires on every tick where R does not.
-  - WAVE: each generator is a sine with its period; R fires when their average rises past a threshold set by DENSITY,
-    R' when it falls past the negative threshold. Looser and off-grid.
-- **CLOCK** fires every 16th (or every beat, context menu). **ACCENT** fires once per full cycle of the active periods.
+  - GRID: MAIN fires on ticks where at least DENSITY generators hit; ANSWER fires on every tick where MAIN does not.
+  - WAVE: each generator is a sine with its period; MAIN fires when their average rises past a threshold set by DENSITY,
+    ANSWER when it falls past the negative threshold. Looser and off-grid.
+- **CLOCK** fires every 16th (or every beat, context menu). **ONE** fires once per full cycle of the active periods.
 - **ENV** (right-hand column, an ADSR for a VCA): ATTACK 1 ms-5 s, DECAY 1 ms-5 s, SUSTAIN 0-100 %, RELEASE 1 ms-10 s,
   and **LEN** (1-16 sixteenths). Each hit of the chosen source retriggers the attack from the current level and holds
-  the gate for LEN sixteenths; the ENV out is 0-10 V. Context menu "ENV fires on": R (default), R', ACCENT, A, B, C or
+  the gate for LEN sixteenths; the ENV out is 0-10 V. Context menu "ENV fires on": MAIN (default), ANSWER, ONE, A, B, C or
   D. In WAVE mode the held length reads LEN to LEN+1 sixteenths (never shorter than LEN; LEN 16 is capped at 16),
-  because R and R' land between ticks. A hit while the gate is still held re-arms it, so the VCA only closes when LEN is
-  shorter than the gap between hits: in GRID mode a dense rhythm (the default A 2 + B 3 on R hits every 1-2 sixteenths)
+  because MAIN and ANSWER land between ticks. A hit while the gate is still held re-arms it, so the VCA only closes when LEN is
+  shorter than the gap between hits: in GRID mode a dense rhythm (the default A 2 + B 3 on MAIN hits every 1-2 sixteenths)
   keeps ENV open at any LEN of 2 or more; in WAVE it takes LEN 3 or more. Turn LEN down, or thin the rhythm (DENSITY,
   fewer generators), for a gap. The gate counts clock ticks: if an EXT clock stops mid-gate, ENV holds at SUSTAIN until
   PLAY is toggled or RESET. Ripple is 16 HP since 2.2.0 (was 12): in an old patch, a module right next to Ripple may now
@@ -86,11 +85,11 @@ same resonance and level behavior as that voice.
 
 ## My lil Slider
 
-Two 8-step slider sequencers, A and B, on one clock, with a gate button under every slider. 18 HP.
+Two 8-step slider sequencers, A and B, on one clock, with a gate button for every slider: A's above its sliders, B's below. 18 HP.
 
 - **CLOCK** steps both sections; **RESET** makes the next clock play step 1. The slider handle lights on the step each
   section is playing.
-- **Sliders** set each step's CV; the **gate buttons** under them choose which steps fire a gate. **GATE** out is high
+- **Sliders** set each step's CV; the **gate buttons** choose which steps fire a gate. **GATE** out is high
   for half the clock period (10 ms before a period is known), only on steps whose button is on.
 - Per section: **LEN** (1-8 steps; A and B can differ, so they drift against each other as a polyrhythm),
   **RNG** (0-1, 0-2, 0-5, -5..+5 or 0-10 V; default 0-5), **INV** (flips the voltage about the middle of the range),
