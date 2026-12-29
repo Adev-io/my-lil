@@ -169,7 +169,7 @@ def header():
 if __name__ == '__main__':
     files = {
         os.path.join('res', 'AcidBass.svg'): panel(BW, BASS, BASS_EXTRAS, 5.6, 'MY LIL ACID BASS'),
-        os.path.join('res', 'AcidVoice.svg'): panel(VW, VOICE, VOICE_EXTRAS, 7, 'MY LIL ACID VOICE', below=False),
+        os.path.join('res', 'AcidVoice.svg'): panel(VW, VOICE, VOICE_EXTRAS, 5.8, 'MY LIL ACID VOICE', below=False),
         os.path.join('src', 'layout', 'acid.hpp'): header(),
     }
     for rel, body in files.items():
