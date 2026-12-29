@@ -113,13 +113,13 @@ for col, pc in zip(BLACK_AFTER, BLACK_PC):
 ROW_TYPE, ROW_MODE, ROW_AXIS, ROW_IN, ROW_OUT = 45.0, 65.0, 83.0, 102.0, 115.3
 JX = (8.48, 19.48, W / 2, 41.48, 52.48)   # jack-zone columns, 11 mm apart
 ARPEGGIO = [('KEY%d_PARAM' % pc, 'key', x, y, '') for pc, (x, y) in sorted(KEYS.items())] + [
-    ('TYPE_PARAM', 'hero', 15.0, ROW_TYPE, 'TYPE'), ('TYPE_INPUT', 'cv', 31.0, ROW_TYPE, 'CV'),
-    ('RAND_PARAM', 'button', 43.0, ROW_TYPE, 'RAND'), ('RAND_INPUT', 'seq', 54.0, ROW_TYPE, 'TRIG'),
+    ('TYPE_PARAM', 'hero', 15.0, ROW_TYPE, 'SCALE'), ('TYPE_INPUT', 'cv', 31.0, ROW_TYPE, 'CV'),
+    ('RAND_PARAM', 'button', 43.0, ROW_TYPE, 'DICE'), ('RAND_INPUT', 'seq', 54.0, ROW_TYPE, 'TRIG'),
     ('MODE_PARAM', 'button', 8.0, ROW_MODE, 'MODE'), ('DIR_PARAM', 'button', 19.0, ROW_MODE, 'DIR'),
 ] + [('DIR%d_LIGHT' % d, 'light', 27.0 + 5.0 * d, ROW_MODE, l) for d, l in enumerate(('U', 'D', 'UD', 'RND'))] + [
     ('OCT_PARAM', 'knob', 52.5, ROW_MODE, 'OCT'),
-    ('AXIS_PARAM', 'knob', 11.0, ROW_AXIS, 'AXIS'), ('AXIS_INPUT', 'cv', 24.0, ROW_AXIS, 'CV'),
-    ('INT_PARAM', 'knob', 37.0, ROW_AXIS, 'INTERVAL'), ('INT_INPUT', 'cv', 50.0, ROW_AXIS, 'CV'),
+    ('AXIS_PARAM', 'knob', 11.0, ROW_AXIS, 'SHIFT'), ('AXIS_INPUT', 'cv', 24.0, ROW_AXIS, 'CV'),
+    ('INT_PARAM', 'knob', 37.0, ROW_AXIS, 'HARMONY'), ('INT_INPUT', 'cv', 50.0, ROW_AXIS, 'CV'),
     ('A_CV_INPUT', 'play', JX[0], ROW_IN, 'CV'), ('A_TRIG_INPUT', 'seq', JX[1], ROW_IN, 'TRIG'),
     ('RESET_INPUT', 'seq', JX[2], ROW_IN, 'RESET'),
     ('B_CV_INPUT', 'play', JX[3], ROW_IN, 'CV'), ('B_TRIG_INPUT', 'seq', JX[4], ROW_IN, 'TRIG'),
@@ -144,7 +144,7 @@ def arpeggio_extras():
 
 
 # ---- Ripple: tempo row (CV and EXT jacks sit lower, on a label row of their own), transport pairs PLAY+TRIG and
-# RESET+TRIG with MODE alone, four generator columns (PERIOD, ON, CV, out) captioned in the left margin, then the mix
+# RESET+TRIG with MODE alone, four generator columns (EVERY, ON, CV, out) captioned in the left margin, then the mix
 # outputs under an OUT header
 GX = (10.5, 24.5, 38.5, 52.5)   # generator columns A-D, 14 mm apart (plate D stays inside the jack zone); DENSITY and MODE share column D
 ROW_PERIOD, ROW_ON, ROW_CV = 62.0, 75.0, 86.0
@@ -161,8 +161,8 @@ RIPPLE = [
 ] + [part for i, (x, name) in enumerate(zip(GX, 'ABCD')) for part in (
     ('PERIOD%d_PARAM' % i, 'tiny', x, ROW_PERIOD, name), ('ON%d_PARAM' % i, 'button', x, ROW_ON, ''),
     ('PERIOD%d_INPUT' % i, 'cv', x, ROW_CV, ''), ('GEN%d_OUTPUT' % i, 'out', x, 101.0, name))] + [
-    ('CLOCK_OUTPUT', 'out', GX[0], 115.3, 'CLOCK'), ('R_OUTPUT', 'out', GX[1], 115.3, 'R'),
-    ('RP_OUTPUT', 'out', GX[2], 115.3, "R'"), ('ACCENT_OUTPUT', 'out', GX[3], 115.3, 'ACCENT'),
+    ('R_OUTPUT', 'out', GX[0], 115.3, 'MAIN'), ('RP_OUTPUT', 'out', GX[1], 115.3, 'ANSWER'),
+    ('ACCENT_OUTPUT', 'out', GX[2], 115.3, 'ONE'), ('CLOCK_OUTPUT', 'out', GX[3], 115.3, 'CLOCK'),
     ('ATTACK_PARAM', 'tiny', EX, 24.0, 'ATTACK'), ('DECAY_PARAM', 'tiny', EX, 39.0, 'DECAY'),
     ('SUSTAIN_PARAM', 'tiny', EX, 54.0, 'SUSTAIN'), ('RELEASE_PARAM', 'tiny', EX, 69.0, 'RELEASE'),
     ('GATELEN_PARAM', 'tiny', EX, 84.0, 'LEN'), ('ENV_OUTPUT', 'out', EX, 115.3, 'ENV'),
@@ -180,7 +180,7 @@ def ripple_extras():
         '<rect x="%g" y="93.1" width="%g" height="0.5" fill="%s"/>' % (ZONE_X, W - 2 * ZONE_X, MAGENTA),      # OUT header, as Acid Bass's PLAY
         '<rect x="%g" y="91.5" width="11" height="4.2" fill="%s"/>' % (OUT_X - 5.5, INK),
         text('OUT', OUT_X, 94.6, 3.0, MAGENTA, stroke=0.2),
-        caption('PERIOD', ROW_PERIOD), caption('ON', ROW_ON), caption('CV', ROW_CV),
+        caption('EVERY', ROW_PERIOD), caption('ON', ROW_ON), caption('CV', ROW_CV),
         '<rect x="61.2" y="14.6" width="0.4" height="76" fill="%s"/>' % DIM,   # divider: the ENV column
         text('ENV', EX, 17.0, 3.0, MAGENTA, stroke=0.2),
     ]
@@ -224,21 +224,22 @@ def duck_extras():
     ]
 
 
-# ---- Slider (18 HP): two sections of 8 sliders, a gate button under each; a control strip (A's LEN RNG REC INV REV,
-# CHAIN, B's five) over the jack zone. Built on its own width SW, never the global W.
+# ---- Slider (18 HP): two mirrored sections of 8 sliders, gate buttons on the outer side; between them a control strip (A's LEN RNG REC INV REV,
+# CHAIN, B's five). Built on its own width SW, never the global W.
 SW = 5.08 * 18
 SLIDER_BOX = (6.72, 25.92)   # VCVSlider.svg is 19.84 x 76.54 px at Rack's 75 dpi; handle and light stay inside it
 SX = [SW / 2 + (i - 3.5) * 10.5 for i in range(8)]   # slider columns, 10.5 mm apart
-ROW_SLIDE, ROW_GATE = (23.7, 59.7), (41.5, 77.5)   # per section A, B
+ROW_SLIDE, ROW_GATE = (31.2, 71.6), (14.2, 88.8)   # per section A, B
+ROW_STRIP = 49.6
 STRIP_X = [SW / 2 + (i - 5) * 7.8 for i in range(11)]
 SIN_X = [SW / 2 + (i - 2.5) * 14.0 for i in range(6)]   # jack columns, 14 mm apart
 SLIDER_ZONE_Y = 95.0
 SLIDER = [part for sec in (0, 1) for i, x in enumerate(SX) for part in (
     ('SLIDER%d_PARAM' % (sec * 8 + i), 'slider', x, ROW_SLIDE[sec], ''), ('GATE%d_PARAM' % (sec * 8 + i), 'button', x, ROW_GATE[sec], ''))] + [
-    ('%s%d_PARAM' % (n, sec), k, STRIP_X[sec * 6 + j], 88.0, l) for sec in (0, 1)
+    ('%s%d_PARAM' % (n, sec), k, STRIP_X[sec * 6 + j], ROW_STRIP, l) for sec in (0, 1)
     for j, (n, k, l) in enumerate((('LENGTH', 'trim', 'LEN'), ('RANGE', 'trim', 'RNG'), ('REC', 'button', 'REC'),
                                    ('INVERT', 'button', 'INV'), ('REVERSE', 'button', 'REV')))] + [
-    ('CHAIN_PARAM', 'button', STRIP_X[5], 88.0, 'CHAIN'),
+    ('CHAIN_PARAM', 'button', STRIP_X[5], ROW_STRIP, 'CHAIN'),
     ('CLOCK_INPUT', 'seq', SIN_X[0], 102.0, 'CLOCK'), ('RESET_INPUT', 'seq', SIN_X[1], 102.0, 'RESET'),
     ('A_CV_INPUT', 'cv', SIN_X[2], 102.0, 'CV'), ('A_GATE_INPUT', 'play', SIN_X[3], 102.0, 'GATE'),
     ('B_CV_INPUT', 'cv', SIN_X[4], 102.0, 'CV'), ('B_GATE_INPUT', 'play', SIN_X[5], 102.0, 'GATE'),
