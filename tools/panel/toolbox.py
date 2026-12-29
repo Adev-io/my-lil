@@ -186,13 +186,13 @@ def ripple_extras():
     ]
 
 
-# ---- Filter: CUTOFF on top, RES and DRIVE under it, the CUT CV amount (trim) over its jack; the jack zone has the three
+# ---- Filter: CUTOFF on the left, RES over DRIVE on the right, the CUT CV amount (trim) over its jack; the jack zone has the three
 # CV inputs on top and IN -> OUT along the bottom with a little low-pass curve between them. Audio in is lime, like pitch.
 FX = (12.0, W / 2, W - 12.0)
 FILTER_ZONE_Y = 94.5
 FILTER = [
-    ('CUTOFF_PARAM', 'hero', W / 2, 32.0, 'CUTOFF'),
-    ('RES_PARAM', 'knob', 14.0, 60.0, 'RES'), ('DRIVE_PARAM', 'knob', W - 14.0, 60.0, 'DRIVE'),
+    ('CUTOFF_PARAM', 'hero', 20.0, 42.0, 'CUTOFF'),
+    ('RES_PARAM', 'knob', 45.0, 31.0, 'RES'), ('DRIVE_PARAM', 'knob', 45.0, 55.0, 'DRIVE'),
     ('CUT_CV_PARAM', 'trim', FX[1], 84.0, 'AMT'),
     ('VOCT_INPUT', 'play', FX[0], 102.0, 'V/OCT'), ('CUT_CV_INPUT', 'cv', FX[1], 102.0, 'CUT CV'), ('RES_CV_INPUT', 'cv', FX[2], 102.0, 'RES CV'),
     ('IN_INPUT', 'play', FX[0], 115.3, 'IN'), ('OUT_OUTPUT', 'out', FX[2], 115.3, 'OUT'),

@@ -85,9 +85,9 @@ constexpr float ENV_OUTPUT[2] = {69.50f, 115.30f};
 constexpr float FACE[3] = {66.82f, 4.30f, 3.096f};   // mascot centre x, y, radius (TalkingFace)
 }
 namespace filter {
-constexpr float CUTOFF_PARAM[2] = {30.48f, 32.00f};
-constexpr float RES_PARAM[2] = {14.00f, 60.00f};
-constexpr float DRIVE_PARAM[2] = {46.96f, 60.00f};
+constexpr float CUTOFF_PARAM[2] = {20.00f, 42.00f};
+constexpr float RES_PARAM[2] = {45.00f, 31.00f};
+constexpr float DRIVE_PARAM[2] = {45.00f, 55.00f};
 constexpr float CUT_CV_PARAM[2] = {30.48f, 84.00f};
 constexpr float VOCT_INPUT[2] = {12.00f, 102.00f};
 constexpr float CUT_CV_INPUT[2] = {30.48f, 102.00f};

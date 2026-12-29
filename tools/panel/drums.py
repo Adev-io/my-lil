@@ -71,13 +71,16 @@ REGIONS = {
     'ROLL': (4.0, 13.0, 95.6, 57.6),      # 6 mm row-number gutter + 16 columns x 16 rows
     'TABS': (10.0, 71.6, 89.6, 4.4),      # 4 page tabs
     'VEL': (10.0, 77.0, 89.6, 12.0),      # velocity bars of the selected pad
-    'PADGRID': (106.0, 13.0, 56.5, 52.0), # 4x4 pads + caption line
+    'PADGRID': (106.0, 13.0, 192.0, 29.5), # two rows of eight pads + caption line
 }
-EDITOR = (168.0, 13.0, 130.0, 76.0)       # backing frame for the pad editor knobs
+EDITOR = (106.0, 45.0, 192.0, 44.0)       # backing frame for the pad editor knobs
+PAD_GAP = 1.5                             # between pads (PadGrid::GAP in src/Widgets.hpp)
+PAD_DX = (REGIONS['PADGRID'][2] + PAD_GAP) / 8
+COL_X = [REGIONS['PADGRID'][0] + (PAD_DX - PAD_GAP) / 2 + PAD_DX * i for i in range(8)]   # pads, knobs and pad outs share these
 
 # ---- components: (name, kind, x, y, label)
-EDIT_X = [178.0 + 16.0 * i for i in range(8)]
-ROW1, ROW2 = 34.0, 66.0
+EDIT_X = COL_X
+ROW1, ROW2 = 54.0, 75.0
 TRANSPORT_KNOB_Y, JACK_Y = 99.5, 115.0
 EDIT = [
     ('VOL_PARAM', 'knob', EDIT_X[0], ROW1, 'VOL'), ('PAN_PARAM', 'knob', EDIT_X[1], ROW1, 'PAN'),
@@ -97,7 +100,7 @@ TRANSPORT = [
     ('RUN_INPUT', 'seq', 46.0, JACK_Y, 'RUN IN'), ('RUN_PARAM', 'button', 62.0, JACK_Y, 'RUN'),
     ('OUT_L_OUTPUT', 'out', 78.0, JACK_Y, 'OUT L'), ('OUT_R_OUTPUT', 'out', 92.0, JACK_Y, 'OUT R'),
 ]
-PADOUT = [(112.0 + 12.0 * (i % 8), TRANSPORT_KNOB_Y if i < 8 else JACK_Y, str(i + 1)) for i in range(16)]
+PADOUT = [(COL_X[i % 8], TRANSPORT_KNOB_Y if i < 8 else JACK_Y, str(i + 1)) for i in range(16)]
 LAYOUT = EDIT + TRANSPORT + [('PADOUT%d' % i, 'out', x, y, lab) for i, (x, y, lab) in enumerate(PADOUT)]
 SEP_X = 107.0
 
@@ -157,7 +160,7 @@ def panel():
             out.append('<circle cx="%g" cy="%g" r="%g" fill="%s" stroke="%s" stroke-width="0.5"/>' % (x, y, PAD_R, INK, LIME))
         colour, stroke = (LIME, 0.2) if kind == 'out' else (WHITE, 0.15)
         out.append(text(label, x, label_base(kind, y), LABEL_SIZE[kind], colour, stroke=stroke))
-    out.append(text('A_DEVELOPMENT', W - 6, 127.2, 2.2, DIM, 'end'))
+    out.append(text('A_DEVELOPMENT', W / 2, 127.2, 2.2, DIM))
     out.append('</svg>')
     return '\n'.join(out) + '\n'
 

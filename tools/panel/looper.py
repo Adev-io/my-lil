@@ -32,6 +32,7 @@ RING_R = RADIUS['cv'] + 0.7   # ring around an input jack
 # Square pads (src/Pad.hpp): width, height in mm. Their ring light sits PAD_RING mm outside the pad.
 PADS = {'pad': (17.0, 14.0), 'padlow': (17.0, 7.0)}
 PAD_RING = 1.0
+TRACK_FACE_R = 5.4
 
 font = TTFont(FONT)
 glyphs, cmap, upm = font.getGlyphSet(), font.getBestCmap(), font['head'].unitsPerEm
@@ -92,7 +93,7 @@ SMALL_DX = 6.5
 ZONE_X, ZONE_Y = 2.5, 92.0
 
 LOOPER = [part for i, x in enumerate(TX) for part in (
-    ('REC%d_PARAM' % i, 'pad', x, ROW_REC, 'REC/PLAY'),
+    ('REC%d_PARAM' % i, 'pad', x, ROW_REC, 'TAP'),
     ('STOP%d_PARAM' % i, 'padlow', x, ROW_STOP, 'STOP'),
     ('UNDO%d_PARAM' % i, 'button', x - SMALL_DX, ROW_SMALL, 'UNDO'),
     ('REV%d_PARAM' % i, 'button', x, ROW_SMALL, 'REV'),
@@ -103,7 +104,7 @@ LOOPER = [part for i, x in enumerate(TX) for part in (
 )] + [
     ('ALL_PARAM', 'pad', GPAD_X, ROW_REC, 'ALL'),
     ('CLOCK_INPUT', 'seq', GX[0], 45.0, 'CLOCK'), ('RESET_INPUT', 'seq', GX[1], 45.0, 'RESET'),
-    ('REC_INPUT', 'seq', GX[0], 59.0, 'REC'), ('STOP_INPUT', 'seq', GX[1], 59.0, 'STOP'),
+    ('REC_INPUT', 'seq', GX[0], 59.0, 'TAP'), ('STOP_INPUT', 'seq', GX[1], 59.0, 'STOP'),
     ('CLEAR_INPUT', 'seq', GX[0], 73.0, 'CLEAR'), ('LEVEL_INPUT', 'cv', GX[1], 73.0, 'LEVEL'),
     ('IN_L_INPUT', 'play', GX[0], ROW_IN, 'IN L'), ('IN_R_INPUT', 'play', GX[1], ROW_IN, 'IN R'),
     ('OUT_L_OUTPUT', 'out', GX[0], ROW_OUT, 'OUT L'), ('OUT_R_OUTPUT', 'out', GX[1], ROW_OUT, 'OUT R'),
@@ -267,6 +268,7 @@ def header(layout):
              'namespace layout {', 'namespace looper {']
     lines += ['constexpr float %s[2] = {%.2ff, %.2ff};' % (i, x, y) for i, _, x, y, _ in layout]
     lines += ['constexpr float FACE[3] = {%.2ff, %.2ff, %.3ff};   // mascot centre x, y, radius (TalkingFace)' % (MASCOT_X, BAND / 2, MASCOT_R)]
+    lines += ['constexpr float TRACK_FACE_R = %.2ff;   // the talking face on each TAP pad' % TRACK_FACE_R]
     lines += ['constexpr float PAD_RING = %.2ff;   // ring light margin around a pad' % PAD_RING]
     lines += ['}', '}', '']
     return '\n'.join(lines)
