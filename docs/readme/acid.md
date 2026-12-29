@@ -6,8 +6,6 @@ The acid bass voice and 32-step acid sequencer from [My lil acid bassline](https
 as VCV Rack 2 modules. Same voice and the same sequencing rules as the web app and the FL Studio VST3, so a pattern
 sounds the same in all three. The FL Studio build lives in its own repo and is not touched by this one.
 
-![Acid Bass](docs/AcidBass.png) ![Acid Voice](docs/AcidVoice.png)
-
 **The panels.** Lime means play it (V/OCT, GATE, ACC, SLIDE), magenta means modulate it (the CV inputs), blue is the
 sequencer (CLOCK, RESET, PAT and the SEQ outputs), and the audio output sits on a lime pad. The big red knob is CUTOFF;
 the halo behind it breathes with the filter envelope, so the sweep you hear is the sweep you see. SQUARE and RUN are
@@ -76,4 +74,4 @@ tooling for hands-on checks in an isolated Rack; it is not part of the plugin pa
 
 ## License
 
-MIT. See [LICENSE](LICENSE).
+MIT. See [LICENSE](../../LICENSE).

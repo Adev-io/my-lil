@@ -9,12 +9,12 @@ Two-way audio-reactive bridge between your DAW and the **My Lil VJ** visuals app
   change and deck switch events. In VCV Rack they come out as CV and gates; in FL Studio you map them with
   Link to controller.
 
-Two plugins, one protocol ([docs/PROTOCOL.md](docs/PROTOCOL.md)):
+Two plugins, one protocol ([docs/PROTOCOL.md](../PROTOCOL.md)):
 
 | | Where | Licence |
 |---|---|---|
 | VCV Rack 2 module **VJ Link** | repo root | MIT |
-| VST3 **My lil VJ Link** (FL Studio and other VST3 hosts, Windows) | [`fl/`](fl) | AGPL-3.0-or-later (it links JUCE) |
+| VST3 **My lil VJ Link** (FL Studio and other VST3 hosts, Windows) | [`fl/`](../../fl) | AGPL-3.0-or-later (it links JUCE) |
 
 ## Setup (Windows)
 
@@ -22,7 +22,7 @@ Two plugins, one protocol ([docs/PROTOCOL.md](docs/PROTOCOL.md)):
 2. My Lil VJ (Studio): Audio Reactivity → **Link (DAW)**. The LINK row reads "DAW connected" while audio plays.
 3. Your DAW:
    - **VCV Rack:** add VJ Link. Set TO VJ and FROM VJ to `lilvj`. Patch audio into IN L (and IN R).
-   - **FL Studio:** run `fl\install.ps1` (or copy by hand, see [`fl/INSTALL.txt`](fl/INSTALL.txt)), then put
+   - **FL Studio:** run `fl\install.ps1` (or copy by hand, see [`fl/INSTALL.txt`](../../fl/INSTALL.txt)), then put
      My lil VJ Link on the mixer track you want the visuals to follow (the master is fine). It picks the `lilvj`
      port by itself; Input trim works like TRIM on the Rack module. For VJ → FL: Options → MIDI settings, enable
      `lilvj` as an input with Controller type **My lil VJ Link**, then right-click any knob → Link to controller
@@ -47,6 +47,6 @@ LINK is lit while the VJ is talking back. The display shows what goes out (lime)
 ## Build
 
 Rack: MSYS2 MINGW64 with the Rack SDK, `export RACK_DIR=/path/to/Rack-SDK`, then `make test` and `make install`.
-FL plugin: see [`fl/INSTALL.txt`](fl/INSTALL.txt); `fl\build.bat` builds it and runs the smoke test.
+FL plugin: see [`fl/INSTALL.txt`](../../fl/INSTALL.txt); `fl\build.bat` builds it and runs the smoke test.
 
 By Ari Klopfer / A_Development.
